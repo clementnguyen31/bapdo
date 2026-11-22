@@ -1,7 +1,7 @@
-# Bap
+# Bapdo
 
 Personal, mobile-first dashboard to track weight and nutrition during a lean bulk.
-Companion to Jangdo (workout tracking). The name comes from 밥, "meal" in Korean.
+Companion to Jangdo (workout tracking). The name comes from 밥 (bap), "meal" in Korean, and rhymes with Jangdo.
 Next.js (App Router) on Vercel, Supabase Postgres, Recharts, Tailwind. UI in French.
 
 - Single page: weekly average weight, current week nutrition, weekly weight chart with

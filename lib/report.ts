@@ -59,7 +59,7 @@ export function buildWeeklyReport({ weekStart, entries, weeks, settings }: Repor
   const push = (...text: string[]) => lines.push(...text);
 
   push(
-    `# Bilan Bap (lean bulk) — semaine du ${longDate.format(parseIsoDate(weekStart))} au ${longDate.format(parseIsoDate(weekEnd))}`,
+    `# Bilan Bapdo (lean bulk) — semaine du ${longDate.format(parseIsoDate(weekStart))} au ${longDate.format(parseIsoDate(weekEnd))}`,
     "",
     `Objectif : prise de masse sèche, rythme cible ${formatSigned(TARGET_PACE_MIN_KG, 2)} à ${formatSigned(TARGET_PACE_MAX_KG, 2)} kg par semaine.`,
     `Cibles actuelles : ${cell(settings.target_kcal)} kcal/j · protéines ${cell(settings.protein_g)} g · lipides ${cell(settings.fat_g)} g · glucides ${cell(settings.carbs_g)} g · tolérance ${cell(settings.weekly_tolerance_kcal)} kcal/semaine.`,

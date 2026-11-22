@@ -9,7 +9,7 @@ French iOS labels are given in parentheses.
 
 ## Before you start
 
-- The dashboard is deployed and you know its URL, e.g. `https://bap.vercel.app`.
+- The dashboard is deployed and you know its URL, e.g. `https://bapdo.vercel.app`.
 - You have the `INGEST_TOKEN` value from your Vercel environment variables.
 - In the **Health** app, set units to **kg** for weight and **kcal** for energy
   (Health → profile picture → Units / *Unités de mesure*). The Shortcut sends raw
