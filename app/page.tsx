@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { logout } from "./actions";
 import { SESSION_COOKIE, isValidSessionToken } from "@/lib/auth";
+import { missingEnvVars } from "@/lib/config";
 import { addDays, weekStartOf } from "@/lib/dates";
 import { formatDayMonth } from "@/lib/format";
 import { loadDashboardData } from "@/lib/load";
@@ -13,6 +14,7 @@ import { NutritionWeek } from "@/components/NutritionWeek";
 import { RecentWeeks } from "@/components/RecentWeeks";
 import { RecommendationCard } from "@/components/RecommendationCard";
 import { Section } from "@/components/Section";
+import { SetupError } from "@/components/SetupError";
 import { SettingsForm } from "@/components/SettingsForm";
 import { WeeklyExport } from "@/components/WeeklyExport";
 import { WeightChart } from "@/components/WeightChart";
@@ -33,7 +35,17 @@ async function Dashboard() {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!(await isValidSessionToken(token))) redirect("/login");
 
-  const { entries, settings, today, weeks } = await loadDashboardData();
+  const missingVars = missingEnvVars();
+  if (missingVars.length > 0) return <SetupError missingVars={missingVars} />;
+
+  let data: Awaited<ReturnType<typeof loadDashboardData>>;
+  try {
+    data = await loadDashboardData();
+  } catch (error) {
+    console.error("dashboard data failed", error);
+    return <SetupError databaseError={describeError(error)} />;
+  }
+  const { entries, settings, today, weeks } = data;
   const currentWeekStart = weekStartOf(today);
   const currentWeek = weeks[weeks.length - 1];
   const nutrition = currentWeekNutrition(entries, settings, today);
@@ -78,4 +90,11 @@ async function Dashboard() {
       </form>
     </>
   );
+}
+
+/** Supabase errors are plain objects with a `message`, not Error instances. */
+function describeError(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (typeof error === "object" && error !== null && "message" in error) return String(error.message);
+  return String(error);
 }

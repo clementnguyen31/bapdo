@@ -21,6 +21,12 @@ async function requireSession() {
 }
 
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (!process.env.APP_PASSWORD) {
+    return {
+      status: "error",
+      message: "APP_PASSWORD n’est pas défini sur le serveur (Vercel → Settings → Environment Variables), puis redéploie.",
+    };
+  }
   const password = String(formData.get("password") ?? "");
   if (!(await isValidPassword(password))) {
     return { status: "error", message: "Mot de passe incorrect" };
