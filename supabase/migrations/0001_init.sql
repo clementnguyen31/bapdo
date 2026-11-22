@@ -1,4 +1,4 @@
--- Lean bulk dashboard: schema + seed.
+-- Bap (lean bulk dashboard): schema + seed.
 -- Run in the Supabase SQL editor, or with `supabase db push`.
 
 create table if not exists daily_entries (

@@ -8,9 +8,9 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Lean bulk",
+  title: "Bap",
   description: "Suivi du poids et de la nutrition",
-  appleWebApp: { capable: true, title: "Lean bulk", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Bap", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
