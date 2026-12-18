@@ -5,8 +5,8 @@ type Props = { missingVars?: string[]; databaseError?: string };
 
 export function SetupError({ missingVars = [], databaseError }: Props) {
   return (
-    <section className="space-y-5 pt-10">
-      <h1 className="text-2xl font-semibold tracking-tight">Configuration à terminer</h1>
+    <section className="card space-y-5">
+      <h1 className="figure text-2xl">Configuration à terminer</h1>
 
       {missingVars.length > 0 && (
         <div className="space-y-2">

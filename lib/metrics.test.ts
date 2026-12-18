@@ -4,6 +4,7 @@ import {
   buildChartData,
   buildWeeks,
   currentWeekNutrition,
+  loggingStreak,
   recommend,
   summarizeWeek,
   type DailyEntry,
@@ -264,5 +265,22 @@ describe("buildChartData", () => {
     // 2026-09-07 is 8 days after the anchor.
     expect(rows[3].band?.[0]).toBeCloseTo(53.86 + 0.1 * (8 / 7), 3);
     expect(rows[3].band?.[1]).toBeCloseTo(53.86 + 0.15 * (8 / 7), 3);
+  });
+});
+
+describe("loggingStreak", () => {
+  const days = (...dates: string[]) => dates.map((date) => entry(date, { kcal: 2400 }));
+
+  it("counts consecutive logged days ending today", () => {
+    expect(loggingStreak(days("2026-11-18", "2026-11-20", "2026-11-21", "2026-11-22"), "2026-11-22")).toBe(3);
+  });
+
+  it("is not broken by a day that is still empty today", () => {
+    expect(loggingStreak(days("2026-11-20", "2026-11-21"), "2026-11-22")).toBe(2);
+  });
+
+  it("is 0 after a missed day, and ignores days with only steps", () => {
+    expect(loggingStreak(days("2026-11-20"), "2026-11-22")).toBe(0);
+    expect(loggingStreak([entry("2026-11-22", { steps: 8000 })], "2026-11-22")).toBe(0);
   });
 });

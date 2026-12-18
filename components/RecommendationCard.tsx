@@ -5,8 +5,7 @@ import { Section } from "./Section";
 export function RecommendationCard({ recommendation }: { recommendation: Recommendation }) {
   return (
     <Section title="Recommandation">
-      <p className="text-2xl font-medium leading-snug tracking-tight">
-        <span className="mr-3 inline-block h-2.5 w-2.5 rounded-full bg-accent align-middle" aria-hidden />
+      <p className="font-display text-2xl font-bold leading-snug tracking-tight text-accent">
         {recommendation.message}
       </p>
       {recommendation.note && <p className="num mt-3 text-sm text-muted">{recommendation.note}</p>}

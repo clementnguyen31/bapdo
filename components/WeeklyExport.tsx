@@ -58,7 +58,7 @@ export function WeeklyExport({ reports, defaultWeek }: Props) {
   return (
     <div className="space-y-6">
       <label className="block">
-        <span className="text-xs text-muted">Semaine</span>
+        <span className="label">Semaine</span>
         <select
           value={weekStart}
           onChange={(event) => {
@@ -80,7 +80,7 @@ export function WeeklyExport({ reports, defaultWeek }: Props) {
           <button
             type="button"
             onClick={share}
-            className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink"
+            className="press btn-secondary"
           >
             Partager
           </button>
@@ -88,11 +88,7 @@ export function WeeklyExport({ reports, defaultWeek }: Props) {
         <button
           type="button"
           onClick={copy}
-          className={
-            canShare
-              ? "rounded-full px-4 py-3 text-sm font-medium text-ink underline underline-offset-4"
-              : "rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-ink"
-          }
+          className="press btn-secondary"
         >
           Copier
         </button>

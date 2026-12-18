@@ -1,40 +1,61 @@
 @import "tailwindcss";
 
-/* One neutral palette + one accent. Light and dark follow the system setting. */
+/*
+ * Same art direction as Maru (« Cercle olympique »): sage-grey background, near-white cards
+ * outlined by a hairline, near-black ink, plum as the single accent. Green is only used for
+ * small "done" marks. Light and dark follow the system setting.
+ */
 :root {
-  --bg: #fcfcfb;
-  --ink: #0b0b0b;
-  --muted: #52514e;
-  --faint: #7d7c77;
-  --line: #e6e5e1;
-  --track: #ecebe7;
-  --accent: #2a78d6;
-  --accent-ink: #ffffff;
+  --bg: #eaece8;
+  --surface: #f7f8f5;
+  --elevated: #dce0d8;
+  --line: #c7ccc2;
+  --ink: #1b1a1c;
+  --muted: #4e4d52;
+  --faint: #68676c;
+  --inverse: #3b1e3d;
+  --on-inverse: #ffffff;
+  --accent: #3b1e3d;
+  --success: #1b5e3a;
+  --success-soft: #e0f0e6;
+  --danger: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1a1a19;
-    --ink: #f0efec;
-    --muted: #c3c2b7;
-    --faint: #93928b;
-    --line: #2e2e2c;
-    --track: #2a2a28;
-    --accent: #3987e5;
-    --accent-ink: #0b0b0b;
+    --bg: #141216;
+    --surface: #1d1a1f;
+    --elevated: #29252c;
+    --line: #35303a;
+    --ink: #f2eef4;
+    --muted: #b5aeba;
+    --faint: #8e8594;
+    --inverse: #5a315e;
+    --on-inverse: #ffffff;
+    --accent: #d9bbe0;
+    --success: #6cd499;
+    --success-soft: #132b1e;
+    --danger: #ff6b5e;
   }
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
-  --color-line: var(--line);
-  --color-track: var(--track);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --font-sans: var(--font-geist-sans);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-outfit);
+  --font-mono: var(--font-spline);
 }
 
 html {
@@ -45,32 +66,141 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-hanken), system-ui, sans-serif;
 }
 
-/* Numbers line up in tables and don't jitter when they change. */
-.num {
-  font-variant-numeric: tabular-nums;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-/* Form fields: no box, just a hairline underline. 16px font avoids iOS zoom on focus. */
-.field {
-  width: 100%;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 0.5rem 0;
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  -webkit-appearance: none;
-  appearance: none;
+@layer components {
+  .card {
+    background: var(--surface);
+    border-radius: 20px;
+    box-shadow: 0 0 0 1px var(--line);
+    padding: 20px;
+  }
+
+  /* Section names, column headers, units. */
+  .label {
+    font-family: var(--font-spline), monospace;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Highlighted figures and titles. */
+  .figure {
+    font-family: var(--font-outfit), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Numbers line up in tables and don't jitter when they change. */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Press feedback: 0.95, 160 ms ease-out. */
+  .press {
+    transition: scale 160ms ease-out, opacity 160ms ease-out;
+    touch-action: manipulation;
+  }
+  .press:active:not(:disabled) {
+    scale: 0.95;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 50px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .btn-primary {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+  .btn-secondary {
+    background: var(--elevated);
+    color: var(--ink);
+  }
+  .btn-primary:disabled {
+    opacity: 0.4;
+  }
+
+  /* 16px font avoids the iOS zoom on focus. */
+  .field {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--elevated);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    appearance: none;
+  }
+  .field::placeholder {
+    color: var(--faint);
+    font-weight: 400;
+  }
+
+  /* Large number typed directly in place. */
+  .bare-input {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    text-align: center;
+    border-radius: 12px;
+  }
+  .bare-input::placeholder {
+    color: var(--faint);
+    opacity: 1;
+  }
+
+  .ruler {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  }
+  .ruler::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ring-progress {
+    transition: stroke-dashoffset 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] > summary .chevron {
+    rotate: 90deg;
+  }
 }
-.field:focus {
-  outline: none;
-  border-bottom-color: var(--accent);
-}
-.field::placeholder {
-  color: var(--faint);
+
+@media (prefers-reduced-motion: reduce) {
+  .press,
+  .ring-progress {
+    transition: none;
+  }
 }

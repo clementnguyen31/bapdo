@@ -19,11 +19,11 @@ export function SettingsForm({ settings }: { settings: Settings }) {
   return (
     // key: remount with fresh defaults after the settings change.
     <form key={JSON.stringify(settings)} action={action} className="space-y-6">
-      <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+      <div className="grid grid-cols-2 items-end gap-3">
         {FIELDS.map((field) => (
           <label key={field.name} className="block">
-            <span className="text-xs text-muted">
-              {field.label} <span className="text-faint">({field.unit})</span>
+            <span className="label">
+              {field.label} <span className="normal-case">({field.unit})</span>
             </span>
             <input
               name={field.name}

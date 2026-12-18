@@ -4,10 +4,12 @@ Personal, mobile-first dashboard to track weight and nutrition during a lean bul
 Companion to Jangdo (workout tracking). The name comes from 밥 (bap), "meal" in Korean, and rhymes with Jangdo.
 Next.js (App Router) on Vercel, Supabase Postgres, Recharts, Tailwind. UI in French.
 
-- Single page: weekly average weight, current week nutrition, weekly weight chart with
-  the target pace band, recommendation, last 4 weeks, manual entry and settings.
+- Single page: daily entry first (week strip, weight ruler, calorie ring), then weekly
+  average weight and calories, current week nutrition, weekly weight chart with the target
+  pace band, recommendation, last 4 weeks, AI report and settings.
+- Same art direction as Maru (ex-Jangdo): tokens are at the top of `app/globals.css`.
 - Data comes from an iOS Shortcut reading Apple Health every night
-  ([docs/ios-shortcut.md](docs/ios-shortcut.md)), with a manual form as a fallback.
+  ([docs/ios-shortcut.md](docs/ios-shortcut.md)), and/or from the manual entry at the top of the page.
 - Weekly report for an AI assistant (copy / share from the dashboard, or
   `GET /api/export` from a Monday Shortcut) to decide calorie adjustments together.
 - Protected by a single password (`APP_PASSWORD`, cookie session). The ingest API uses a
@@ -22,7 +24,7 @@ app/
   login/                 password screen
   api/ingest/route.ts    POST endpoint for the iOS Shortcut
   api/export/route.ts    GET weekly report (Markdown) for the AI
-components/              UI sections (hero, nutrition, chart, table, forms)
+components/              UI sections (daily entry, tiles, nutrition, chart, table, forms)
 lib/
   metrics.ts             pure business rules (weekly aggregation, recommendation, chart data)
   report.ts              weekly Markdown report for the AI

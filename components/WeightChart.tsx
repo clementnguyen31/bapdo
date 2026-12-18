@@ -24,13 +24,14 @@ export function WeightChart({ data }: { data: ChartRow[] }) {
   const min = Math.floor((Math.min(...values) - 0.05) * 2) / 2;
   const max = Math.ceil((Math.max(...values) + 0.05) * 2) / 2;
   const yTicks = Array.from({ length: Math.round((max - min) * 2) + 1 }, (_, i) => min + i * 0.5);
+  const lastIndex = data.findLastIndex((row) => row.weight !== null);
   const xTicks = monthStarts(data[0]?.t ?? 0, data[data.length - 1]?.t ?? 0);
 
   return (
     <div>
       <div className="h-56 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: 0 }}>
+          <ComposedChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
             <CartesianGrid vertical={false} stroke="var(--line)" strokeWidth={1} />
             <XAxis
               dataKey="t"
@@ -70,11 +71,26 @@ export function WeightChart({ data }: { data: ChartRow[] }) {
               dataKey="weight"
               type="linear"
               stroke="var(--accent)"
-              strokeWidth={2}
+              strokeWidth={2.5}
               strokeLinecap="round"
               strokeLinejoin="round"
-              dot={{ r: 3, fill: "var(--accent)", stroke: "var(--bg)", strokeWidth: 2 }}
-              activeDot={{ r: 5, fill: "var(--accent)", stroke: "var(--bg)", strokeWidth: 2 }}
+              dot={({ cx, cy, index }: { cx?: number; cy?: number; index?: number }) =>
+                cx == null || cy == null ? (
+                  <g key={index} />
+                ) : (
+                  // The latest average is the green dot, as on Maru's curves.
+                  <circle
+                    key={index}
+                    cx={cx}
+                    cy={cy}
+                    r={index === lastIndex ? 6 : 3}
+                    fill={index === lastIndex ? "var(--success)" : "var(--accent)"}
+                    stroke="var(--surface)"
+                    strokeWidth={2}
+                  />
+                )
+              }
+              activeDot={{ r: 5, fill: "var(--accent)", stroke: "var(--surface)", strokeWidth: 2 }}
               connectNulls
               isAnimationActive={false}
             />
@@ -116,7 +132,7 @@ function ChartTooltip({ active, payload }: TooltipContentProps<ValueType, NameTy
   if (!active || !payload?.length) return null;
   const row = payload[0].payload as ChartRow;
   return (
-    <div className="num rounded-md bg-ink px-3 py-2 text-xs text-bg">
+    <div className="num rounded-xl bg-ink px-3 py-2 text-xs text-bg">
       <p className="opacity-70">Semaine du {dayMonth.format(new Date(row.t))}</p>
       {row.weight !== null && <p className="mt-0.5 text-sm font-medium">{kg(row.weight)} kg</p>}
       {row.band && (

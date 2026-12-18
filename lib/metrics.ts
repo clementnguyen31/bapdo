@@ -185,6 +185,19 @@ export function currentWeekNutrition(
   };
 }
 
+/**
+ * Consecutive days with a weight or kcal logged, ending today. A day still empty today
+ * doesn't break the streak: it then ends yesterday.
+ */
+export function loggingStreak(entries: DailyEntry[], today: string): number {
+  const logged = new Set(entries.filter((e) => e.weight_kg !== null || e.kcal !== null).map((e) => e.date));
+  let streak = 0;
+  for (let day = logged.has(today) ? today : addDays(today, -1); logged.has(day); day = addDays(day, -1)) {
+    streak += 1;
+  }
+  return streak;
+}
+
 // ---------------------------------------------------------------------------
 // Recommendation
 // ---------------------------------------------------------------------------

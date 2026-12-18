@@ -36,3 +36,28 @@ export function formatShortDate(iso: string): string {
   const [, month, day] = iso.split("-");
   return `${day}/${month}`;
 }
+
+// Created once: these run for every day of the week strip.
+const longDay = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+const weekday = new Intl.DateTimeFormat("fr-FR", { weekday: "narrow", timeZone: "UTC" });
+const shortDay = new Intl.DateTimeFormat("fr-FR", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+
+/** "vendredi 18 décembre" */
+export function formatLongDay(iso: string): string {
+  return longDay.format(parseIsoDate(iso));
+}
+
+/** "V" */
+export function formatWeekday(iso: string): string {
+  return weekday.format(parseIsoDate(iso));
+}
+
+/** "ven. 18 déc." */
+export function formatShortDay(iso: string): string {
+  return shortDay.format(parseIsoDate(iso));
+}

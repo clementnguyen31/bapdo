@@ -9,13 +9,13 @@ export function RecentWeeks({ weeks, currentWeekStart }: Props) {
     <Section title="4 dernières semaines">
       <table className="num w-full text-sm">
         <thead>
-          <tr className="text-left text-xs text-muted">
-            <th className="pb-3 font-normal">Sem.</th>
-            <th className="pb-3 text-right font-normal">Poids</th>
-            <th className="pb-3 text-right font-normal">Δ</th>
-            <th className="pb-3 text-right font-normal">kcal/j</th>
-            <th className="pb-3 text-right font-normal">Écart</th>
-            <th className="pb-3 text-right font-normal">Suivi</th>
+          <tr className="label text-left">
+            <th className="pb-3 font-medium">Sem.</th>
+            <th className="pb-3 text-right font-medium">Poids</th>
+            <th className="pb-3 text-right font-medium">Δ</th>
+            <th className="pb-3 text-right font-medium">kcal/j</th>
+            <th className="pb-3 text-right font-medium">Écart</th>
+            <th className="pb-3 text-right font-medium">Suivi</th>
           </tr>
         </thead>
         <tbody>
@@ -24,7 +24,7 @@ export function RecentWeeks({ weeks, currentWeekStart }: Props) {
             return (
               <tr key={week.weekStart} className="border-t border-line">
                 <td className="py-3">{formatShortDate(week.weekStart)}</td>
-                <td className="py-3 text-right font-medium">{formatNumber(week.avgWeight, 2)}</td>
+                <td className="py-3 text-right font-bold">{formatNumber(week.avgWeight, 2)}</td>
                 <td className="py-3 text-right">{formatSigned(week.delta, 2)}</td>
                 <td className="py-3 text-right">{formatNumber(week.avgKcal)}</td>
                 <td className="py-3 text-right">{formatSigned(week.gap)}</td>
